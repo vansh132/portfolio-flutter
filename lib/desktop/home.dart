@@ -1,6 +1,7 @@
 import 'package:animated_text_kit/animated_text_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:timeline_tile/timeline_tile.dart';
 
 class DesktopHomeScreen extends StatefulWidget {
   const DesktopHomeScreen({super.key});
@@ -87,29 +88,29 @@ class _DesktopHomeScreenState extends State<DesktopHomeScreen> {
         height: height,
         width: double.infinity,
         padding: const EdgeInsets.all(12),
-        // decoration: const BoxDecoration(
-        //   image: DecorationImage(
-        //     image: AssetImage("assets/images/gradient.png"),
-        //     fit: BoxFit.cover,
-        //   ),
-        // ),
         decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              Color(0xffFEFEFA), // #FEFEFA
-              Color(0xffAFDBF5), // #AFDBF5
-            ],
+          image: DecorationImage(
+            image: AssetImage("assets/images/gradient.png"),
+            fit: BoxFit.cover,
           ),
         ),
+        // decoration: const BoxDecoration(
+        //   gradient: LinearGradient(
+        //     begin: Alignment.topLeft,
+        //     end: Alignment.bottomRight,
+        //     colors: [
+        //       Color(0xffFEFEFA), // #FEFEFA
+        //       Color(0xffAFDBF5), // #AFDBF5
+        //     ],
+        //   ),
+        // ),
         child: SingleChildScrollView(
           child: Column(
             children: [
               Container(
                 key: aboutKey,
                 height: 500,
-                color: Colors.white,
+                // color: Colors.white,
                 alignment: Alignment.center,
                 width: double.infinity,
                 child: Row(
@@ -189,22 +190,58 @@ class _DesktopHomeScreenState extends State<DesktopHomeScreen> {
                 ),
               ),
               Container(
+                // margin: const EdgeInsets.only(top: 24),
                 key: educationKey,
-                // color: Colors.white,
-                // decoration: const BoxDecoration(
-                //   gradient: LinearGradient(
-                //     end: Alignment.topLeft,
-                //     begin: Alignment.bottomRight,
-                //     colors: [
-                //       Color(0xffFEFEFA), // #FEFEFA
-                //       Color(0xffAFDBF5), // #AFDBF5
-                //     ],
-                //   ),
-                // ),
+                color: Colors.white,
                 height: 500,
                 alignment: Alignment.center,
                 width: double.infinity,
-                child: const Text("Education"),
+                child: Column(
+                  children: [
+                    SizedBox(
+                      height: 36,
+                    ),
+                    Text(
+                      "Education",
+                      style: GoogleFonts.montserrat(
+                        fontSize: 32,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(height: 20),
+                    TimelineTile(
+                      alignment: TimelineAlign.manual,
+                      lineXY: 0.1,
+                      isFirst: true,
+                      indicatorStyle: const IndicatorStyle(
+                        width: 20,
+                        color: Color(0xff003153),
+                      ),
+                      endChild: const _EducationTile(
+                        title: "Master of Computer Application",
+                        subtitle: "CHRIST (Deemed to be University)",
+                        date: "2023 - 2025",
+                        description: "Bangalore, India",
+                      ),
+                    ),
+                    // Bachelor of Computer Application
+                    TimelineTile(
+                      alignment: TimelineAlign.manual,
+                      lineXY: 0.1,
+                      indicatorStyle: const IndicatorStyle(
+                        width: 20,
+                        color: Color(0xff003153),
+                      ),
+                      endChild: const _EducationTile(
+                        title: "Bachelor of Computer Application",
+                        subtitle: "Presidency College",
+                        date: "2020 - 2023",
+                        description:
+                            "Graduated with a Bachelor of Computer Application degree from Presidency College.",
+                      ),
+                    ),
+                  ],
+                ),
               ),
               Container(
                 key: projectKey,
@@ -233,6 +270,62 @@ class _DesktopHomeScreenState extends State<DesktopHomeScreen> {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _EducationTile extends StatelessWidget {
+  final String title;
+  final String subtitle;
+  final String date;
+  final String description;
+
+  const _EducationTile({
+    required this.title,
+    required this.subtitle,
+    required this.date,
+    required this.description,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(16.0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: const TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            subtitle,
+            style: const TextStyle(
+              fontSize: 16,
+              color: Colors.grey,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            date,
+            style: const TextStyle(
+              fontSize: 14,
+              fontStyle: FontStyle.italic,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            description,
+            style: const TextStyle(
+              fontSize: 14,
+            ),
+          ),
+        ],
       ),
     );
   }

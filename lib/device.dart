@@ -11,9 +11,9 @@ class Device extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         if (constraints.maxWidth < 600) {
-          return const MobileHomeScreen();
+          return const DesktopHomeScreen();
         } else if (constraints.maxWidth < 1200) {
-          return const TabHomeScreen();
+          return const DesktopHomeScreen();
         } else {
           return const DesktopHomeScreen();
         }

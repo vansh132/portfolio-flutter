@@ -2,8 +2,6 @@ import 'package:animated_text_kit/animated_text_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:portfolio/desktop/project.dart';
-import 'package:timeline_tile/timeline_tile.dart';
 
 class DesktopHomeScreen extends StatefulWidget {
   const DesktopHomeScreen({super.key});
@@ -27,81 +25,97 @@ class _DesktopHomeScreenState extends State<DesktopHomeScreen> {
     );
   }
 
+  List<Project> projects = [
+    Project(
+      title: "title",
+      description: "description",
+      screenshots: ["assets/images/gradient.png"],
+    )
+  ];
+
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.of(context).size.height;
-    // final width = MediaQuery.of(context).size.width;
+    final width = MediaQuery.of(context).size.width;
     return Scaffold(
       appBar: AppBar(
         toolbarHeight: height * 0.1,
         // backgroundColor: Colors.red,
         title: const Text('Vansh Shah'),
-        centerTitle: false,
+        titleTextStyle: GoogleFonts.poppins(
+          color: Colors.white,
+          fontSize: 28,
+          fontWeight: FontWeight.bold,
+        ),
+        centerTitle: width <= 425 ? true : false,
         flexibleSpace: Container(
           decoration: const BoxDecoration(
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
               colors: [
-                Color(0xffFEFEFA), // #FEFEFA
-                Color(0xffAFDBF5), // #AFDBF5
+                Color(0xff7f0012), // #FEFEFA
+                Color(0xff1b0a07), // #AFDBF5
               ],
             ),
           ),
         ),
-        actions: [
-          GestureDetector(
-            onTap: () {
-              scrollToSection(aboutKey);
-            },
-            child: const Text("About"),
-          ),
-          GestureDetector(
-            onTap: () {
-              scrollToSection(educationKey);
-            },
-            child: const Text("Education"),
-          ),
-          const SizedBox(width: 10),
-          GestureDetector(
-            onTap: () {
-              scrollToSection(projectKey);
-            },
-            child: const Text("Projects"),
-          ),
-          const SizedBox(width: 10),
-          GestureDetector(
-            onTap: () {
-              scrollToSection(awardKey);
-            },
-            child: const Text("Awards & Honors"),
-          ),
-          const SizedBox(width: 10),
-          GestureDetector(
-            onTap: () {
-              scrollToSection(certificateKey);
-            },
-            child: const Text("Certificates"),
-          ),
-          const SizedBox(width: 10),
-        ],
+        actions: width <= 425
+            ? []
+            : [
+                GestureDetector(
+                  onTap: () {
+                    scrollToSection(aboutKey);
+                  },
+                  child: const Text("About"),
+                ),
+                GestureDetector(
+                  onTap: () {
+                    scrollToSection(educationKey);
+                  },
+                  child: const Text("Education"),
+                ),
+                const SizedBox(width: 10),
+                GestureDetector(
+                  onTap: () {
+                    scrollToSection(projectKey);
+                  },
+                  child: const Text("Projects"),
+                ),
+                const SizedBox(width: 10),
+                GestureDetector(
+                  onTap: () {
+                    scrollToSection(awardKey);
+                  },
+                  child: const Text("Awards & Honors"),
+                ),
+                const SizedBox(width: 10),
+                GestureDetector(
+                  onTap: () {
+                    scrollToSection(certificateKey);
+                  },
+                  child: const Text("Certificates"),
+                ),
+                const SizedBox(width: 10),
+              ],
       ),
       body: Container(
         height: height,
         // width: double.infinity,
-        decoration: const BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage("assets/images/gradient.png"),
-            fit: BoxFit.cover,
-          ),
-        ),
+        // decoration: const BoxDecoration(
+        //   image: DecorationImage(
+        //     image: AssetImage("assets/images/gradient.png"),
+        //     fit: BoxFit.cover,
+        //   ),
+        // ),
+        color: Colors.black,
         // decoration: const BoxDecoration(
         //   gradient: LinearGradient(
         //     begin: Alignment.topLeft,
         //     end: Alignment.bottomRight,
         //     colors: [
-        //       Color(0xffFEFEFA), // #FEFEFA
-        //       Color(0xffAFDBF5), // #AFDBF5
+        //       Color(0xff7f0012), // #FEFEFA
+        //       Color(0xff1b0a07), // #AFDBF5
         //     ],
         //   ),
         // ),
@@ -111,84 +125,81 @@ class _DesktopHomeScreenState extends State<DesktopHomeScreen> {
               Container(
                 key: aboutKey,
                 height: 500,
-                color: Colors.white,
+                // color: Colors.white,
                 alignment: Alignment.center,
                 // width: double.infinity,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          "Hey, ",
-                          style: GoogleFonts.montserrat(
-                            fontSize: 40,
-                            fontWeight: FontWeight.w400,
-                          ),
-                        ),
-                        Text(
-                          "I'm Vansh Shah",
-                          style: GoogleFonts.montserrat(
-                            fontSize: 40,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        const SizedBox(
-                          height: 20,
-                        ),
-                        SizedBox(
-                          // width: 250.0,
-                          child: DefaultTextStyle(
-                            style: const TextStyle(
-                              fontSize: 30.0,
-                              fontFamily: 'Agne',
-                            ),
-                            child: AnimatedTextKit(
-                              repeatForever: true,
-                              animatedTexts: [
-                                TypewriterAnimatedText(
-                                  'Flutter Developer',
-                                ),
-                                TypewriterAnimatedText(
-                                  'Backend Developer',
-                                ),
-                                TypewriterAnimatedText(
-                                  'App Developer',
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                        const SizedBox(
-                          height: 20,
-                        ),
-                        ElevatedButton.icon(
-                          icon: const Icon(Icons.download),
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xff003153),
-                            foregroundColor: Colors.white,
-                            minimumSize: const Size(150, 60),
-                          ),
-                          onPressed: () {},
-                          label: const Text(
-                            "Resume",
-                          ),
-                        ),
-                      ],
-                    ),
-                    ClipOval(
-                      child: Image.asset(
-                        "assets/images/vansh_transparent.png",
-                        height: 400,
-                        width:
-                            280, // Ensure width and height are the same for a perfect circle
-                        fit: BoxFit.fill, // Ensures the image fills the circle
+                    Text(
+                      "Hey, ",
+                      style: GoogleFonts.montserrat(
+                        fontSize: 40,
+                        fontWeight: FontWeight.w400,
+                        color: Colors.white,
                       ),
-                    )
+                    ),
+                    Text(
+                      "I'm Vansh Shah",
+                      style: GoogleFonts.montserrat(
+                        fontSize: 40,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                      ),
+                    ),
+                    const SizedBox(
+                      height: 20,
+                    ),
+                    SizedBox(
+                      // width: 250.0,
+                      child: DefaultTextStyle(
+                        style: const TextStyle(
+                          fontSize: 30.0,
+                          fontFamily: 'Agne',
+                          color: Colors.white,
+                        ),
+                        child: AnimatedTextKit(
+                          repeatForever: true,
+                          animatedTexts: [
+                            TypewriterAnimatedText(
+                              'Flutter Developer',
+                            ),
+                            TypewriterAnimatedText(
+                              'Backend Developer',
+                            ),
+                            TypewriterAnimatedText(
+                              'App Developer',
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    const SizedBox(
+                      height: 20,
+                    ),
+                    ElevatedButton.icon(
+                      icon: const Icon(Icons.download),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.white,
+                        foregroundColor: Color(0xff003153),
+                        minimumSize: const Size(150, 60),
+                      ),
+                      onPressed: () {},
+                      label: Text(
+                        "Resume",
+                        style: GoogleFonts.roboto(
+                          fontSize: 20,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
                   ],
                 ),
+              ),
+              // Change of Section
+              Divider(
+                color: Colors.grey.withOpacity(0.2),
               ),
               // Education
               Container(
@@ -203,77 +214,30 @@ class _DesktopHomeScreenState extends State<DesktopHomeScreen> {
                       style: GoogleFonts.montserrat(
                         fontSize: 32,
                         fontWeight: FontWeight.bold,
+                        color: Colors.white,
                       ),
                     ),
                     const SizedBox(height: 20),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      children: [
-                        Expanded(
-                          child: Image.network(
-                            "assets/images/graduate.png",
-                            height: 250,
-                            width: 250,
-                          ),
-                        ),
-                        Expanded(
-                          child: Column(
-                            children: [
-                              // Master of Computer Application
-                              TimelineTile(
-                                alignment: TimelineAlign.start,
-                                lineXY: 0.1,
-                                isFirst: true,
-                                indicatorStyle: const IndicatorStyle(
-                                  width: 20,
-                                  color: Color(0xff003153),
-                                ),
-                                endChild: const _EducationTile(
-                                  college: "CHRIST (Deemed to be University)",
-                                  degree: "Master's of Computer Application",
-                                  imagePath: 'assets/images/christ.png',
-                                  duration: "2023 - 2025",
-                                  grade: "Grade: 8.85 CGPA",
-                                ),
-                              ),
-                              // Bachelor of Computer Application
-                              TimelineTile(
-                                alignment: TimelineAlign.start,
-                                lineXY: 0.1,
-                                // isLast: true,
-                                indicatorStyle: const IndicatorStyle(
-                                  width: 20,
-                                  color: Color(0xff003153),
-                                ),
-                                endChild: const _EducationTile(
-                                  college: "Presidency College",
-                                  degree: "Bachelor's of Computer Application",
-                                  imagePath: "assets/images/presidency.png",
-                                  duration: "2020 - 2023",
-                                  grade: "Grade: 9.23 CGPA",
-                                ),
-                              ),
-                              // Schooling
-                              TimelineTile(
-                                alignment: TimelineAlign.start,
-                                lineXY: 0.1,
-                                isLast: true,
-                                indicatorStyle: const IndicatorStyle(
-                                  width: 20,
-                                  color: Color(0xff003153),
-                                ),
-                                endChild: const _EducationTile(
-                                  college: "The H.B. Kapadia New High School",
-                                  degree: "Higher Secondary ",
-                                  imagePath: "assets/images/hbk.png",
-                                  duration: "2020 - 2023",
-                                  grade: "Grade: 9.23 CGPA",
-                                ),
-                              ),
-                            ],
-                          ),
-                        )
-                      ],
+                    const _EducationTile(
+                      college: "CHRIST (Deemed to be University)",
+                      degree: "Master's of Computer Application",
+                      imagePath: 'assets/images/christ.png',
+                      duration: "2023 - 2025",
+                      grade: "Grade: 8.85 CGPA",
+                    ),
+                    const _EducationTile(
+                      college: "Presidency College",
+                      degree: "Bachelor's of Computer Application",
+                      imagePath: "assets/images/presidency.png",
+                      duration: "2020 - 2023",
+                      grade: "Grade: 9.23 CGPA",
+                    ),
+                    const _EducationTile(
+                      college: "The H.B. Kapadia New High School",
+                      degree: "Higher Secondary ",
+                      imagePath: "assets/images/hbk.png",
+                      duration: "2020 - 2023",
+                      grade: "Grade: 9.23 CGPA",
                     ),
                     const SizedBox(
                       height: 36,
@@ -281,9 +245,13 @@ class _DesktopHomeScreenState extends State<DesktopHomeScreen> {
                   ],
                 ),
               ),
+              // Change of Section
+              Divider(
+                color: Colors.grey.withOpacity(0.2),
+              ),
+              // Projects
               Container(
                 key: projectKey,
-                color: Colors.white,
                 // height: 500,
                 width: double.infinity,
                 child: Column(
@@ -296,64 +264,97 @@ class _DesktopHomeScreenState extends State<DesktopHomeScreen> {
                       style: GoogleFonts.montserrat(
                         fontSize: 32,
                         fontWeight: FontWeight.bold,
+                        color: Colors.white,
                       ),
-                    ),
-                    SizedBox(
-                      height: 100,
-                      width: 100,
-                      child: Html(data: """
-<iframe width="560" height="315" src="https://www.youtube.com/embed/C3aRyxcpy5A?si=FnFrLrrqYYdko55n" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-"""),
                     ),
                     const SizedBox(height: 20),
                     Container(
-                      height: 300,
+                      height: 500,
                       child: ListView.builder(
-                        scrollDirection: Axis.horizontal,
+                        scrollDirection: Axis.vertical,
                         itemBuilder: (context, index) {
-                          return Card.filled(
-                            shadowColor: Colors.grey.withOpacity(0.3),
-                            elevation: 5,
-                            child: Column(
-                              children: [
-                                ClipRRect(
-                                  borderRadius: BorderRadius.circular(12),
-                                  child: Image.asset(
-                                    "assets/images/gradient.png",
-                                    height: 200,
-                                    width: 300,
-                                    fit: BoxFit.cover,
-                                  ),
-                                ),
-                                const SizedBox(height: 10),
-                                Padding(
-                                  padding: const EdgeInsets.all(8.0),
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        "Project Title",
-                                        style: GoogleFonts.montserrat(
-                                          fontSize: 20,
-                                          fontWeight: FontWeight.bold,
+                          final project = projects[index];
+                          // return ListTile(
+                          //   title: Text(project.title),
+                          //   subtitle: Text(project.description),
+                          //   onTap: () {
+                          //     showDialog(
+                          //         context: context,
+                          //         builder: (BuildContext context) {
+                          //           return AlertDialog();
+                          //         });
+                          //   },
+                          // );
+                          return ListTile(
+                            title: Text(project.title),
+                            subtitle: Text(project.description),
+                            onTap: () {
+                              // Show the modal dialog with screenshots
+                              showDialog(
+                                context: context,
+                                builder: (BuildContext context) {
+                                  return AlertDialog(
+                                    title: Text(project.title),
+                                    content: Container(
+                                      width: double.maxFinite,
+                                      child: GridView.builder(
+                                        shrinkWrap: true,
+                                        gridDelegate:
+                                            SliverGridDelegateWithFixedCrossAxisCount(
+                                          crossAxisCount:
+                                              2, // Adjust to fit the layout
+                                          crossAxisSpacing: 10,
+                                          mainAxisSpacing: 10,
                                         ),
+                                        itemCount: project.screenshots.length,
+                                        itemBuilder: (context, index) {
+                                          return GestureDetector(
+                                            onTap: () {
+                                              // Optionally, show the full screen image
+                                              showDialog(
+                                                context: context,
+                                                builder:
+                                                    (BuildContext context) {
+                                                  return Dialog(
+                                                    backgroundColor:
+                                                        Colors.transparent,
+                                                    child: GestureDetector(
+                                                      onTap: () =>
+                                                          Navigator.pop(
+                                                              context),
+                                                      child: Image.asset(
+                                                        project
+                                                            .screenshots[index],
+                                                        fit: BoxFit.cover,
+                                                      ),
+                                                    ),
+                                                  );
+                                                },
+                                              );
+                                            },
+                                            child: Image.asset(
+                                              project.screenshots[index],
+                                              fit: BoxFit.cover,
+                                            ),
+                                          );
+                                        },
                                       ),
-                                      const SizedBox(height: 10),
-                                      Text(
-                                        "Project Description",
-                                        style: GoogleFonts.montserrat(
-                                          fontSize: 16,
-                                        ),
+                                    ),
+                                    actions: [
+                                      TextButton(
+                                        onPressed: () {
+                                          Navigator.of(context).pop();
+                                        },
+                                        child: Text('Close'),
                                       ),
                                     ],
-                                  ),
-                                ),
-                              ],
-                            ),
+                                  );
+                                },
+                              );
+                            },
                           );
                         },
-                        itemCount: 3,
+                        itemCount: projects.length,
                       ),
                     )
                   ],
@@ -400,9 +401,11 @@ class _EducationTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final width = MediaQuery.of(context).size.width;
     return Padding(
       padding: const EdgeInsets.all(16.0),
       child: Container(
+        width: width <= 425 ? width : width * 0.45,
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(12),
@@ -419,15 +422,21 @@ class _EducationTile extends StatelessWidget {
           padding: const EdgeInsets.all(16.0),
           child: Row(
             children: [
-              Image.asset(
-                imagePath,
-                height: 100,
-                width: 180,
+              Expanded(
+                child: AspectRatio(
+                  aspectRatio: 16 / 9,
+                  child: Image.asset(
+                    imagePath,
+                    height: 100,
+                    width: 180,
+                  ),
+                ),
               ),
               const SizedBox(
                 width: 24,
               ),
               Expanded(
+                flex: 3,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -448,25 +457,20 @@ class _EducationTile extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 8),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          duration,
-                          style: const TextStyle(
-                            fontSize: 14,
-                            color: Colors.grey,
-                          ),
-                        ),
-                        const SizedBox(width: 20),
-                        Text(
-                          grade,
-                          style: const TextStyle(
-                            fontSize: 14,
-                            color: Colors.grey,
-                          ),
-                        ),
-                      ],
+                    Text(
+                      duration,
+                      style: const TextStyle(
+                        fontSize: 14,
+                        color: Colors.grey,
+                      ),
+                    ),
+                    const SizedBox(width: 20),
+                    Text(
+                      grade,
+                      style: const TextStyle(
+                        fontSize: 14,
+                        color: Colors.grey,
+                      ),
                     ),
                   ],
                 ),
@@ -477,4 +481,16 @@ class _EducationTile extends StatelessWidget {
       ),
     );
   }
+}
+
+class Project {
+  final String title;
+  final String description;
+  final List<String> screenshots;
+
+  Project({
+    required this.title,
+    required this.description,
+    required this.screenshots,
+  });
 }

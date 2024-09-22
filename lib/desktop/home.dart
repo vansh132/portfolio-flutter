@@ -2,9 +2,7 @@ import 'dart:html' as html;
 import 'package:animated_text_kit/animated_text_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:icons_plus/icons_plus.dart';
 import 'package:line_icons/line_icons.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 class DesktopHomeScreen extends StatefulWidget {
   const DesktopHomeScreen({super.key});
@@ -17,7 +15,7 @@ final aboutKey = GlobalKey();
 final educationKey = GlobalKey();
 final projectKey = GlobalKey();
 final awardKey = GlobalKey();
-final certificateKey = GlobalKey();
+final skillsKey = GlobalKey();
 
 class _DesktopHomeScreenState extends State<DesktopHomeScreen> {
   void scrollToSection(GlobalKey key) {
@@ -27,6 +25,33 @@ class _DesktopHomeScreenState extends State<DesktopHomeScreen> {
       curve: Curves.easeInOut,
     );
   }
+
+  List<Achievement> achievements = [
+    Achievement(
+      title:
+          "Copyright for EventQuest Application by Copyright Office, Goverment of India",
+      date: "August 2024",
+      screenshot: "assets/achievements/copyright.jpeg",
+    ),
+    Achievement(
+      title:
+          "Silver Medalist at IEEE UVCE Hackathon (CodyFury 7.0) - App Track Development",
+      date: "August 2024",
+      screenshot: "assets/achievements/codefury.jpg",
+    ),
+    Achievement(
+      title:
+          "Awarded at IEEE VTS Bangalore Hackathon - ATRIA Institute of Technology",
+      date: "March 2024",
+      screenshot: "assets/achievements/IEEE VTS.jpeg",
+    ),
+    Achievement(
+      title:
+          "Best Inestimable Student of the Year - Presidency College (Batch 2020 - 2023)",
+      date: "August 2023",
+      screenshot: "assets/achievements/best.jpg",
+    ),
+  ];
 
   List<Project> projects = [
     Project(
@@ -125,22 +150,18 @@ class _DesktopHomeScreenState extends State<DesktopHomeScreen> {
     ),
     Project(
       title: "IEEE VTS Bangalore",
-      description: "description",
+      description:
+          "Awarded for high-quality code and structured project at VTSoC Hackathon by TVS",
       screenshots: ["assets/images/eventquest-1.png"],
       web: true,
     ),
     Project(
       title: "Mystica",
-      description: "description",
+      description:
+          "Desktop application focused on providing single platform for Journal writing, Notes, Todos",
       screenshots: ["assets/images/eventquest-1.png"],
     ),
   ];
-
-//   Future<void> _launchUrl() async {
-//   if (!await launchUrl(_url)) {
-//     throw Exception('Could not launch $_url');
-//   }
-// }
 
   @override
   Widget build(BuildContext context) {
@@ -163,8 +184,8 @@ class _DesktopHomeScreenState extends State<DesktopHomeScreen> {
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
               colors: [
-                Color(0xff7f0012), // #FEFEFA
                 Color(0xff1b0a07), // #AFDBF5
+                Color(0xff7f0012), // #FEFEFA
               ],
             ),
           ),
@@ -176,36 +197,72 @@ class _DesktopHomeScreenState extends State<DesktopHomeScreen> {
                   onTap: () {
                     scrollToSection(aboutKey);
                   },
-                  child: const Text("About"),
+                  child: Text(
+                    "About",
+                    style: GoogleFonts.poppins(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: 0.5,
+                    ),
+                  ),
                 ),
+                const SizedBox(width: 24),
                 GestureDetector(
                   onTap: () {
                     scrollToSection(educationKey);
                   },
-                  child: const Text("Education"),
+                  child: Text(
+                    "Education",
+                    style: GoogleFonts.poppins(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: 0.5,
+                    ),
+                  ),
                 ),
-                const SizedBox(width: 10),
+                const SizedBox(width: 24),
                 GestureDetector(
                   onTap: () {
                     scrollToSection(projectKey);
                   },
-                  child: const Text("Projects"),
+                  child: Text(
+                    "Projects",
+                    style: GoogleFonts.poppins(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: 0.5,
+                    ),
+                  ),
                 ),
-                const SizedBox(width: 10),
+                const SizedBox(width: 24),
                 GestureDetector(
                   onTap: () {
                     scrollToSection(awardKey);
                   },
-                  child: const Text("Awards & Honors"),
+                  child: Text(
+                    "Awards & Honors",
+                    style: GoogleFonts.poppins(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: 0.5,
+                    ),
+                  ),
                 ),
-                const SizedBox(width: 10),
-                GestureDetector(
-                  onTap: () {
-                    scrollToSection(certificateKey);
-                  },
-                  child: const Text("Certificates"),
-                ),
-                const SizedBox(width: 10),
+                const SizedBox(width: 24),
+                // GestureDetector(
+                //   onTap: () {
+                //     scrollToSection(skillsKey);
+                //   },
+                //   child: Text(
+                //     "Skiils",
+                //     style: GoogleFonts.poppins(
+                //       color: Colors.white,
+                //       fontWeight: FontWeight.bold,
+                //       letterSpacing: 0.5,
+                //     ),
+                //   ),
+                // ),
+                // const SizedBox(width: 24),
               ],
       ),
       body: Container(
@@ -275,10 +332,13 @@ class _DesktopHomeScreenState extends State<DesktopHomeScreen> {
                               'Flutter Developer',
                             ),
                             TypewriterAnimatedText(
-                              'Backend Developer',
+                              'Android Developer',
                             ),
                             TypewriterAnimatedText(
-                              'App Developer',
+                              'iOS Developer',
+                            ),
+                            TypewriterAnimatedText(
+                              'Full Stack Developer',
                             ),
                           ],
                         ),
@@ -330,23 +390,26 @@ class _DesktopHomeScreenState extends State<DesktopHomeScreen> {
                     const _EducationTile(
                       college: "CHRIST (Deemed to be University)",
                       degree: "Master's of Computer Application",
+                      url: "https://christuniversity.in/",
                       imagePath: 'assets/images/christ.png',
                       duration: "2023 - 2025",
-                      grade: "Grade: 8.85 CGPA",
+                      grade: "Grade: 9.38 CGPA",
                     ),
                     const _EducationTile(
                       college: "Presidency College",
                       degree: "Bachelor's of Computer Application",
+                      url: "https://presidencycollege.ac.in/",
                       imagePath: "assets/images/presidency.png",
                       duration: "2020 - 2023",
-                      grade: "Grade: 9.23 CGPA",
+                      grade: "Grade: 9.31 CGPA",
                     ),
                     const _EducationTile(
                       college: "The H.B. Kapadia New High School",
                       degree: "Higher Secondary ",
                       imagePath: "assets/images/hbk.png",
-                      duration: "2020 - 2023",
-                      grade: "Grade: 9.23 CGPA",
+                      url: "https://hbkapadia.com/",
+                      duration: "2018 - 2020",
+                      grade: "Grade: 9.10 CGPA",
                     ),
                     const SizedBox(
                       height: 36,
@@ -389,28 +452,131 @@ class _DesktopHomeScreenState extends State<DesktopHomeScreen> {
                         itemCount: projects.length,
                       ),
                     ),
+                    const SizedBox(
+                      height: 36,
+                    ),
                   ],
                 ),
+              ),
+              // Change of Section
+              Divider(
+                color: Colors.grey.withOpacity(0.2),
               ),
               Container(
                 key: awardKey,
                 // color: Colors.green,
-                height: 500,
+                // height: 500,
                 width: double.infinity,
                 alignment: Alignment.center,
-                child: const Text("Awards & Honors"),
+                child: Column(
+                  children: [
+                    const SizedBox(
+                      height: 36,
+                    ),
+                    Text(
+                      "Awards & Honours",
+                      style: GoogleFonts.montserrat(
+                        fontSize: 32,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                      ),
+                    ),
+                    const SizedBox(height: 20),
+                    Container(
+                      height: 504,
+                      child: ListView.builder(
+                        scrollDirection: Axis.horizontal,
+                        itemBuilder: (context, index) {
+                          final achievement = achievements[index];
+
+                          return achievementCard(achievement);
+                        },
+                        itemCount: achievements.length,
+                      ),
+                    ),
+                    const SizedBox(
+                      height: 36,
+                    ),
+                  ],
+                ),
+              ),
+              // Change of Section
+              Divider(
+                color: Colors.grey.withOpacity(0.2),
               ),
               Container(
-                key: certificateKey,
+                key: skillsKey,
                 // color: Colors.orange,
                 height: 500,
                 width: double.infinity,
                 alignment: Alignment.center,
-                child: const Text("Certificates"),
+                child: const Text("Skills"),
               ),
             ],
           ),
         ),
+      ),
+    );
+  }
+
+  Widget achievementCard(Achievement achievement) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+      child: Column(
+        children: [
+          Container(
+            decoration: BoxDecoration(
+              borderRadius: const BorderRadius.only(
+                topLeft: Radius.circular(12),
+                topRight: Radius.circular(12),
+              ),
+              color: Colors.white.withOpacity(0.2),
+              image: DecorationImage(
+                image: AssetImage(achievement.screenshot),
+                fit: BoxFit.fill,
+              ),
+            ),
+            height: 280,
+            width: 380,
+          ),
+          Container(
+            width: 450,
+            height: 200,
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              // borderRadius: const BorderRadius.only(
+              //   bottomLeft: Radius.circular(12),
+              //   bottomRight: Radius.circular(12),
+              // ),
+              color: Colors.white.withOpacity(0.2),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Expanded(
+                  child: Text(
+                    achievement.title,
+                    textAlign: TextAlign.center,
+                    style: GoogleFonts.montserrat(
+                      fontSize: 24,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  achievement.date,
+                  textAlign: TextAlign.center,
+                  style: GoogleFonts.montserrat(
+                    fontSize: 16,
+                    color: Colors.white.withOpacity(0.3),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -493,7 +659,7 @@ class _DesktopHomeScreenState extends State<DesktopHomeScreen> {
                         ],
                       )
                     : const SizedBox.shrink(),
-                SizedBox(width: 10),
+                const SizedBox(width: 10),
                 project.android
                     ? const Row(
                         children: [
@@ -513,7 +679,7 @@ class _DesktopHomeScreenState extends State<DesktopHomeScreen> {
                         ],
                       )
                     : const SizedBox.shrink(),
-                SizedBox(width: 10),
+                const SizedBox(width: 10),
                 project.web
                     ? const Row(
                         children: [
@@ -555,9 +721,18 @@ class _DesktopHomeScreenState extends State<DesktopHomeScreen> {
                   },
                   label: const Text("Source Code"),
                   icon: const Icon(Icons.code),
-                  // color: Colors.white,
+                  style: TextButton.styleFrom(
+                    // primary: Colors.white,
+                    backgroundColor: Colors.black.withOpacity(0.5),
+                    foregroundColor: Colors.grey,
+                  ),
                 ),
                 TextButton.icon(
+                  style: TextButton.styleFrom(
+                    // primary: Colors.white,
+                    backgroundColor: Colors.black.withOpacity(0.5),
+                    foregroundColor: Colors.grey,
+                  ),
                   onPressed: () {
                     // Show the modal dialog with screenshots
                     showDialog(
@@ -632,6 +807,7 @@ class _DesktopHomeScreenState extends State<DesktopHomeScreen> {
 
 class _EducationTile extends StatelessWidget {
   final String college;
+  final String url;
   final String degree;
   final String imagePath;
   final String duration;
@@ -639,6 +815,7 @@ class _EducationTile extends StatelessWidget {
 
   const _EducationTile({
     required this.college,
+    required this.url,
     required this.degree,
     required this.imagePath,
     required this.duration,
@@ -650,78 +827,84 @@ class _EducationTile extends StatelessWidget {
     final width = MediaQuery.of(context).size.width;
     return Padding(
       padding: const EdgeInsets.all(16.0),
-      child: Container(
-        width: width <= 425 ? width : width * 0.45,
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(12),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.grey.withOpacity(0.3),
-              spreadRadius: 2,
-              blurRadius: 5,
-              offset: const Offset(0, 3), // changes position of shadow
-            ),
-          ],
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: Row(
-            children: [
-              Expanded(
-                child: AspectRatio(
-                  aspectRatio: 16 / 9,
-                  child: Image.asset(
-                    imagePath,
-                    height: 100,
-                    width: 180,
-                  ),
-                ),
-              ),
-              const SizedBox(
-                width: 24,
-              ),
-              Expanded(
-                flex: 3,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      degree,
-                      style: const TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                        color: Color(0xff003153),
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      college,
-                      style: const TextStyle(
-                        fontSize: 16,
-                        color: Colors.black87,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      duration,
-                      style: const TextStyle(
-                        fontSize: 14,
-                        color: Colors.grey,
-                      ),
-                    ),
-                    const SizedBox(width: 20),
-                    Text(
-                      grade,
-                      style: const TextStyle(
-                        fontSize: 14,
-                        color: Colors.grey,
-                      ),
-                    ),
-                  ],
-                ),
+      child: GestureDetector(
+        onTap: () {
+          // Open the college website
+          html.window.open(url, 'christ university');
+        },
+        child: Container(
+          width: width <= 425 ? width : width * 0.45,
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(12),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.grey.withOpacity(0.3),
+                spreadRadius: 2,
+                blurRadius: 5,
+                offset: const Offset(0, 3), // changes position of shadow
               ),
             ],
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Row(
+              children: [
+                Expanded(
+                  child: AspectRatio(
+                    aspectRatio: 16 / 9,
+                    child: Image.asset(
+                      imagePath,
+                      height: 100,
+                      width: 180,
+                    ),
+                  ),
+                ),
+                const SizedBox(
+                  width: 24,
+                ),
+                Expanded(
+                  flex: 3,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        degree,
+                        style: const TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold,
+                          color: Color(0xff003153),
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        college,
+                        style: const TextStyle(
+                          fontSize: 16,
+                          color: Colors.black87,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        duration,
+                        style: const TextStyle(
+                          fontSize: 14,
+                          color: Colors.grey,
+                        ),
+                      ),
+                      const SizedBox(width: 20),
+                      Text(
+                        grade,
+                        style: const TextStyle(
+                          fontSize: 14,
+                          color: Colors.grey,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -746,5 +929,17 @@ class Project {
     this.android = true,
     this.ios = true,
     this.web = false,
+  });
+}
+
+class Achievement {
+  final String title;
+  final String date;
+  final String screenshot;
+
+  Achievement({
+    required this.title,
+    required this.date,
+    required this.screenshot,
   });
 }

@@ -1,7 +1,10 @@
+import 'dart:html' as html;
 import 'package:animated_text_kit/animated_text_kit.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_html/flutter_html.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:icons_plus/icons_plus.dart';
+import 'package:line_icons/line_icons.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class DesktopHomeScreen extends StatefulWidget {
   const DesktopHomeScreen({super.key});
@@ -27,11 +30,117 @@ class _DesktopHomeScreenState extends State<DesktopHomeScreen> {
 
   List<Project> projects = [
     Project(
-      title: "title",
+      title: "Abisiniya Tours & Travels",
+      description:
+          "Affordable Air Tickets, Holiday Home and Car Rental Services",
+      sourceCodeUrl: "freelance",
+      screenshots: [
+        "assets/abisiniya-final/0.png",
+        "assets/abisiniya-final/1.png",
+        "assets/abisiniya-final/2.png",
+        "assets/abisiniya-final/2-1.png",
+        "assets/abisiniya-final/2-2.png",
+        "assets/abisiniya-final/3.png",
+        "assets/abisiniya-final/3-1.png",
+        "assets/abisiniya-final/4.png",
+        "assets/abisiniya-final/5.png",
+        "assets/abisiniya-final/6.png",
+        "assets/abisiniya-final/7.png",
+        "assets/abisiniya-final/8.png",
+        "assets/abisiniya-final/9.png",
+        "assets/abisiniya-final/10.png",
+        "assets/abisiniya-final/11.png",
+      ],
+    ),
+    Project(
+      title: "EventQuest",
+      description:
+          "Activity Forum for Department of Computer Science of CHRIST (Deemed to be University)",
+      sourceCodeUrl: "https://github.com/vansh132/EventQuest",
+      screenshots: [
+        "assets/eventquest-final/eventquest-1.png",
+        "assets/eventquest-final/eventquest-0.png",
+        "assets/eventquest-final/eventquest-2.png",
+        "assets/eventquest-final/eventquest-3.png",
+        "assets/eventquest-final/eventquest-4.png",
+        "assets/eventquest-final/eventquest-5.png",
+        "assets/eventquest-final/eventquest-6.png",
+        "assets/eventquest-final/eventquest-7.png",
+      ],
+    ),
+    Project(
+      title: "ResQAid",
+      description: "Detects the disaster and sends alerts and SOS messages",
+      sourceCodeUrl: "https://github.com/vansh132/ResQAid",
+      screenshots: [
+        "assets/reqaid-final/0.png",
+        "assets/reqaid-final/1.png",
+        "assets/reqaid-final/2.png",
+        "assets/reqaid-final/3.png",
+        "assets/reqaid-final/4.png",
+        "assets/reqaid-final/5.png",
+        "assets/reqaid-final/6.png",
+        "assets/reqaid-final/7.png",
+        "assets/reqaid-final/8.png",
+        "assets/reqaid-final/9.png",
+        "assets/reqaid-final/10.png",
+        "assets/reqaid-final/11.png",
+      ],
+    ),
+    Project(
+      title: "CU Validator",
+      description:
+          "Event Poster Validator for CHRIST (Deemed to be University)",
+      sourceCodeUrl: "https://github.com/vansh132/cu-validator",
+      screenshots: [
+        "assets/cu-validator-final/0.png",
+        "assets/cu-validator-final/1.png",
+        "assets/cu-validator-final/2.png",
+        "assets/cu-validator-final/3.png",
+        "assets/cu-validator-final/4.png",
+        "assets/cu-validator-final/5.png",
+        "assets/cu-validator-final/6.png",
+        "assets/cu-validator-final/7.png",
+      ],
+    ),
+    Project(
+      title: "CU Report Rover",
+      sourceCodeUrl: "https://github.com/vansh132/cureportrover",
+      description:
+          "Event Report Generator for CHRIST (Deemed to be University)",
+      screenshots: [
+        "assets/images/eventquest-1.png",
+      ],
+      web: true,
+    ),
+    Project(
+      title: "Technozia",
+      description:
+          "Dedicated Application for Nexus 2022 - 12th Edition of Computantra of Presidency College",
+      sourceCodeUrl: "freelance",
+      screenshots: [
+        "assets/technozia - final/0.png",
+        "assets/technozia - final/1.png",
+      ],
+    ),
+    Project(
+      title: "IEEE VTS Bangalore",
       description: "description",
-      screenshots: ["assets/images/gradient.png"],
-    )
+      screenshots: ["assets/images/eventquest-1.png"],
+      web: true,
+    ),
+    Project(
+      title: "Mystica",
+      description: "description",
+      screenshots: ["assets/images/eventquest-1.png"],
+    ),
   ];
+
+//   Future<void> _launchUrl() async {
+//   if (!await launchUrl(_url)) {
+//     throw Exception('Could not launch $_url');
+//   }
+// }
 
   @override
   Widget build(BuildContext context) {
@@ -182,7 +291,7 @@ class _DesktopHomeScreenState extends State<DesktopHomeScreen> {
                       icon: const Icon(Icons.download),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.white,
-                        foregroundColor: Color(0xff003153),
+                        foregroundColor: const Color(0xff003153),
                         minimumSize: const Size(150, 60),
                       ),
                       onPressed: () {},
@@ -269,94 +378,17 @@ class _DesktopHomeScreenState extends State<DesktopHomeScreen> {
                     ),
                     const SizedBox(height: 20),
                     Container(
-                      height: 500,
+                      height: 630,
                       child: ListView.builder(
-                        scrollDirection: Axis.vertical,
+                        scrollDirection: Axis.horizontal,
                         itemBuilder: (context, index) {
                           final project = projects[index];
-                          // return ListTile(
-                          //   title: Text(project.title),
-                          //   subtitle: Text(project.description),
-                          //   onTap: () {
-                          //     showDialog(
-                          //         context: context,
-                          //         builder: (BuildContext context) {
-                          //           return AlertDialog();
-                          //         });
-                          //   },
-                          // );
-                          return ListTile(
-                            title: Text(project.title),
-                            subtitle: Text(project.description),
-                            onTap: () {
-                              // Show the modal dialog with screenshots
-                              showDialog(
-                                context: context,
-                                builder: (BuildContext context) {
-                                  return AlertDialog(
-                                    title: Text(project.title),
-                                    content: Container(
-                                      width: double.maxFinite,
-                                      child: GridView.builder(
-                                        shrinkWrap: true,
-                                        gridDelegate:
-                                            SliverGridDelegateWithFixedCrossAxisCount(
-                                          crossAxisCount:
-                                              2, // Adjust to fit the layout
-                                          crossAxisSpacing: 10,
-                                          mainAxisSpacing: 10,
-                                        ),
-                                        itemCount: project.screenshots.length,
-                                        itemBuilder: (context, index) {
-                                          return GestureDetector(
-                                            onTap: () {
-                                              // Optionally, show the full screen image
-                                              showDialog(
-                                                context: context,
-                                                builder:
-                                                    (BuildContext context) {
-                                                  return Dialog(
-                                                    backgroundColor:
-                                                        Colors.transparent,
-                                                    child: GestureDetector(
-                                                      onTap: () =>
-                                                          Navigator.pop(
-                                                              context),
-                                                      child: Image.asset(
-                                                        project
-                                                            .screenshots[index],
-                                                        fit: BoxFit.cover,
-                                                      ),
-                                                    ),
-                                                  );
-                                                },
-                                              );
-                                            },
-                                            child: Image.asset(
-                                              project.screenshots[index],
-                                              fit: BoxFit.cover,
-                                            ),
-                                          );
-                                        },
-                                      ),
-                                    ),
-                                    actions: [
-                                      TextButton(
-                                        onPressed: () {
-                                          Navigator.of(context).pop();
-                                        },
-                                        child: Text('Close'),
-                                      ),
-                                    ],
-                                  );
-                                },
-                              );
-                            },
-                          );
+
+                          return projectCard(context, project);
                         },
                         itemCount: projects.length,
                       ),
-                    )
+                    ),
                   ],
                 ),
               ),
@@ -379,6 +411,220 @@ class _DesktopHomeScreenState extends State<DesktopHomeScreen> {
             ],
           ),
         ),
+      ),
+    );
+  }
+
+  Widget projectCard(BuildContext context, Project project) {
+    return Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: Column(
+        children: [
+          Container(
+            decoration: BoxDecoration(
+              borderRadius: const BorderRadius.only(
+                topLeft: Radius.circular(12),
+                topRight: Radius.circular(12),
+              ),
+              color: Colors.white.withOpacity(0.2),
+              image: DecorationImage(
+                image: AssetImage(project.screenshots[0]),
+                fit: BoxFit.contain,
+              ),
+            ),
+            height: 400,
+            width: 450,
+          ),
+          Container(
+            width: 450,
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              // borderRadius: const BorderRadius.only(
+              //   bottomLeft: Radius.circular(12),
+              //   bottomRight: Radius.circular(12),
+              // ),
+              color: Colors.white.withOpacity(0.2),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Text(
+                  project.title,
+                  style: GoogleFonts.montserrat(
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  project.description,
+                  textAlign: TextAlign.center,
+                  style: GoogleFonts.montserrat(
+                    fontSize: 16,
+                    color: Colors.white,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Container(
+            width: 450,
+            color: Colors.white.withOpacity(0.2),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                project.android
+                    ? const Row(
+                        children: [
+                          Icon(
+                            Icons.android,
+                            color: Colors.green,
+                          ),
+                          SizedBox(
+                            width: 6,
+                          ),
+                          Text(
+                            "Android",
+                            style: TextStyle(
+                              color: Colors.green,
+                            ),
+                          ),
+                        ],
+                      )
+                    : const SizedBox.shrink(),
+                SizedBox(width: 10),
+                project.android
+                    ? const Row(
+                        children: [
+                          Icon(
+                            LineIcons.swift,
+                            color: Colors.orange,
+                          ),
+                          SizedBox(
+                            width: 6,
+                          ),
+                          Text(
+                            "iOS",
+                            style: TextStyle(
+                              color: Colors.orange,
+                            ),
+                          ),
+                        ],
+                      )
+                    : const SizedBox.shrink(),
+                SizedBox(width: 10),
+                project.web
+                    ? const Row(
+                        children: [
+                          Icon(
+                            LineIcons.globe,
+                            color: Colors.yellow,
+                          ),
+                          SizedBox(
+                            width: 6,
+                          ),
+                          Text(
+                            "Web",
+                            style: TextStyle(
+                              color: Colors.yellow,
+                            ),
+                          ),
+                        ],
+                      )
+                    : const SizedBox.shrink(),
+              ],
+            ),
+          ),
+          Container(
+            width: 450,
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              borderRadius: const BorderRadius.only(
+                bottomLeft: Radius.circular(12),
+                bottomRight: Radius.circular(12),
+              ),
+              color: Colors.white.withOpacity(0.2),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                TextButton.icon(
+                  onPressed: () {
+                    html.window.open(project.sourceCodeUrl, 'new tab');
+                  },
+                  label: const Text("Source Code"),
+                  icon: const Icon(Icons.code),
+                  // color: Colors.white,
+                ),
+                TextButton.icon(
+                  onPressed: () {
+                    // Show the modal dialog with screenshots
+                    showDialog(
+                      context: context,
+                      builder: (BuildContext context) {
+                        return AlertDialog(
+                          backgroundColor: Colors.white.withOpacity(0.9),
+                          title: Center(child: Text(project.title)),
+                          content: Container(
+                            width: double.maxFinite,
+                            child: GridView.builder(
+                              shrinkWrap: true,
+                              gridDelegate:
+                                  const SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount: 3, // Adjust to fit the layout
+                                crossAxisSpacing: 10,
+                                mainAxisSpacing: 10,
+                              ),
+                              itemCount: project.screenshots.length,
+                              itemBuilder: (context, index) {
+                                return GestureDetector(
+                                  onTap: () {
+                                    // Optionally, show the full screen image
+                                    showDialog(
+                                      context: context,
+                                      builder: (BuildContext context) {
+                                        return Dialog(
+                                          backgroundColor: Colors.transparent,
+                                          child: GestureDetector(
+                                            onTap: () => Navigator.pop(context),
+                                            child: Image.asset(
+                                              project.screenshots[index],
+                                              fit: BoxFit.contain,
+                                            ),
+                                          ),
+                                        );
+                                      },
+                                    );
+                                  },
+                                  child: Image.asset(
+                                    project.screenshots[index],
+                                    fit: BoxFit.contain,
+                                  ),
+                                );
+                              },
+                            ),
+                          ),
+                          actions: [
+                            TextButton(
+                              onPressed: () {
+                                Navigator.of(context).pop();
+                              },
+                              child: const Text('Close'),
+                            ),
+                          ],
+                        );
+                      },
+                    );
+                  },
+                  label: const Text("Preview"),
+                  icon: const Icon(Icons.image_rounded),
+                  // color: Colors.white,
+                ),
+              ],
+            ),
+          )
+        ],
       ),
     );
   }
@@ -486,11 +732,19 @@ class _EducationTile extends StatelessWidget {
 class Project {
   final String title;
   final String description;
+  bool android;
+  bool ios;
+  bool web;
+  String sourceCodeUrl;
   final List<String> screenshots;
 
   Project({
     required this.title,
     required this.description,
     required this.screenshots,
+    this.sourceCodeUrl = "https://github.com/vansh132",
+    this.android = true,
+    this.ios = true,
+    this.web = false,
   });
 }

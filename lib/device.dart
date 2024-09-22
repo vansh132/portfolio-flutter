@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:portfolio/desktop/home.dart';
-import 'package:portfolio/mobile/home.dart';
-import 'package:portfolio/tab/home.dart';
 
 class Device extends StatelessWidget {
   const Device({super.key});

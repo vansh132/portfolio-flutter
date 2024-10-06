@@ -129,16 +129,6 @@ class _DesktopHomeScreenState extends State<DesktopHomeScreen> {
       ],
     ),
     Project(
-      title: "CU Report Rover",
-      sourceCodeUrl: "https://github.com/vansh132/cureportrover",
-      description:
-          "Event Report Generator for CHRIST (Deemed to be University)",
-      screenshots: [
-        "assets/images/eventquest-1.png",
-      ],
-      web: true,
-    ),
-    Project(
       title: "Technozia",
       description:
           "Dedicated Application for Nexus 2022 - 12th Edition of Computantra of Presidency College",
@@ -147,19 +137,6 @@ class _DesktopHomeScreenState extends State<DesktopHomeScreen> {
         "assets/technozia - final/0.png",
         "assets/technozia - final/1.png",
       ],
-    ),
-    Project(
-      title: "IEEE VTS Bangalore",
-      description:
-          "Awarded for high-quality code and structured project at VTSoC Hackathon by TVS",
-      screenshots: ["assets/images/eventquest-1.png"],
-      web: true,
-    ),
-    Project(
-      title: "Mystica",
-      description:
-          "Desktop application focused on providing single platform for Journal writing, Notes, Todos",
-      screenshots: ["assets/images/eventquest-1.png"],
     ),
   ];
 
@@ -265,6 +242,81 @@ class _DesktopHomeScreenState extends State<DesktopHomeScreen> {
                 // const SizedBox(width: 24),
               ],
       ),
+      bottomNavigationBar: Container(
+        color: Colors.black,
+        height: MediaQuery.of(context).size.height * 0.08,
+        width: MediaQuery.of(context).size.width,
+        alignment: Alignment.center,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          children: [
+            Expanded(
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  TextButton.icon(
+                    icon: const Icon(
+                      LineIcons.linkedinIn,
+                      color: Colors.blue,
+                    ),
+                    onPressed: () {
+                      html.window.open(
+                        "https://www.linkedin.com/in/vanshah/",
+                        'new tab',
+                      );
+                    },
+                    label: Text(
+                      "LinkedIn",
+                      style: GoogleFonts.roboto(
+                        color: Colors.blue,
+                        fontWeight: FontWeight.w500,
+                        letterSpacing: 0.5,
+                      ),
+                    ),
+                  ),
+                  TextButton.icon(
+                    icon: const Icon(
+                      LineIcons.github,
+                      color: Colors.blueGrey,
+                    ),
+                    onPressed: () {
+                      html.window.open(
+                        "https://www.github.com/vansh132/",
+                        'new tab',
+                      );
+                    },
+                    label: Text(
+                      "Github",
+                      style: GoogleFonts.openSans(
+                        color: Colors.blueGrey,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const Expanded(
+              child: Center(
+                  child: Text(
+                "Developed by Vansh Shah",
+                style: TextStyle(
+                  color: Colors.white,
+                ),
+              )),
+            ),
+            const Expanded(
+              child: Center(
+                  child: Text(
+                "Email: vanshah.132@gmail.com",
+                style: TextStyle(
+                  color: Colors.blueGrey,
+                ),
+              )),
+            ),
+          ],
+        ),
+      ),
       body: Container(
         height: height,
         // width: double.infinity,
@@ -332,9 +384,6 @@ class _DesktopHomeScreenState extends State<DesktopHomeScreen> {
                               'Flutter Developer',
                             ),
                             TypewriterAnimatedText(
-                              'Android Developer',
-                            ),
-                            TypewriterAnimatedText(
                               'iOS Developer',
                             ),
                             TypewriterAnimatedText(
@@ -354,7 +403,11 @@ class _DesktopHomeScreenState extends State<DesktopHomeScreen> {
                         foregroundColor: const Color(0xff003153),
                         minimumSize: const Size(150, 60),
                       ),
-                      onPressed: () {},
+                      onPressed: () {
+                        html.window.open(
+                            "https://vansh-flutterdev-resume.tiiny.site/",
+                            'new tab');
+                      },
                       label: Text(
                         "Resume",
                         style: GoogleFonts.roboto(
@@ -503,14 +556,6 @@ class _DesktopHomeScreenState extends State<DesktopHomeScreen> {
               // Change of Section
               Divider(
                 color: Colors.grey.withOpacity(0.2),
-              ),
-              Container(
-                key: skillsKey,
-                // color: Colors.orange,
-                height: 500,
-                width: double.infinity,
-                alignment: Alignment.center,
-                child: const Text("Skills"),
               ),
             ],
           ),

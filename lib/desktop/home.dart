@@ -55,32 +55,21 @@ class _DesktopHomeScreenState extends State<DesktopHomeScreen> {
 
   List<Project> projects = [
     Project(
-      title: "Abisiniya Tours & Travels",
+      title: "CU Report Rover",
+      web: true,
+      isLive: true,
+      url: "https://vansh132.github.io/report-demo-web/",
       description:
-          "Affordable Air Tickets, Holiday Home and Car Rental Services",
-      sourceCodeUrl: "freelance",
+          "Automated Event Report Generator Tool for CHRIST (Deemed to be University)",
+      sourceCodeUrl: "https://github.com/vansh132/report",
       screenshots: [
-        "assets/abisiniya-final/0.png",
-        "assets/abisiniya-final/1.png",
-        "assets/abisiniya-final/2.png",
-        "assets/abisiniya-final/2-1.png",
-        "assets/abisiniya-final/2-2.png",
-        "assets/abisiniya-final/3.png",
-        "assets/abisiniya-final/3-1.png",
-        "assets/abisiniya-final/4.png",
-        "assets/abisiniya-final/5.png",
-        "assets/abisiniya-final/6.png",
-        "assets/abisiniya-final/7.png",
-        "assets/abisiniya-final/8.png",
-        "assets/abisiniya-final/9.png",
-        "assets/abisiniya-final/10.png",
-        "assets/abisiniya-final/11.png",
+        "assets/cu-report-rover/image1.png",
       ],
     ),
     Project(
       title: "EventQuest",
       description:
-          "Activity Forum for Department of Computer Science of CHRIST (Deemed to be University)",
+          "Activity Forum for Computer Science Department of CHRIST (Deemed to be University)",
       sourceCodeUrl: "https://github.com/vansh132/EventQuest",
       screenshots: [
         "assets/eventquest-final/eventquest-1.png",
@@ -91,6 +80,14 @@ class _DesktopHomeScreenState extends State<DesktopHomeScreen> {
         "assets/eventquest-final/eventquest-5.png",
         "assets/eventquest-final/eventquest-6.png",
         "assets/eventquest-final/eventquest-7.png",
+        "assets/cu-validator-final/0.png",
+        "assets/cu-validator-final/1.png",
+        "assets/cu-validator-final/2.png",
+        "assets/cu-validator-final/3.png",
+        "assets/cu-validator-final/4.png",
+        "assets/cu-validator-final/5.png",
+        "assets/cu-validator-final/6.png",
+        "assets/cu-validator-final/7.png",
       ],
     ),
     Project(
@@ -113,29 +110,50 @@ class _DesktopHomeScreenState extends State<DesktopHomeScreen> {
       ],
     ),
     Project(
-      title: "CU Validator",
-      description:
-          "Event Poster Validator for CHRIST (Deemed to be University)",
-      sourceCodeUrl: "https://github.com/vansh132/cu-validator",
-      screenshots: [
-        "assets/cu-validator-final/0.png",
-        "assets/cu-validator-final/1.png",
-        "assets/cu-validator-final/2.png",
-        "assets/cu-validator-final/3.png",
-        "assets/cu-validator-final/4.png",
-        "assets/cu-validator-final/5.png",
-        "assets/cu-validator-final/6.png",
-        "assets/cu-validator-final/7.png",
-      ],
-    ),
-    Project(
       title: "Technozia",
-      description:
-          "Dedicated Application for Nexus 2022 - 12th Edition of Computantra of Presidency College",
-      sourceCodeUrl: "freelance",
+      web: true,
+      description: "College Fest Registration Portal for Presidency College",
+      sourceCodeUrl: "https://github.com/vansh132/technozia",
       screenshots: [
         "assets/technozia - final/0.png",
         "assets/technozia - final/1.png",
+        "assets/technozia - final/admin-1.jpg",
+        "assets/technozia - final/admin-2.jpg",
+        "assets/technozia - final/admin-3.jpg",
+        "assets/technozia - final/admin-4.jpg",
+        "assets/technozia - final/coreteam-1.jpg",
+        "assets/technozia - final/coreteam-2.jpg",
+        "assets/technozia - final/members-1.jpg",
+        "assets/technozia - final/members-2.jpg",
+        "assets/technozia - final/members-3.jpg",
+        "assets/technozia - final/participant-1.jpg",
+        "assets/technozia - final/participant-2.jpg",
+        "assets/technozia - final/participant-3.jpg",
+        "assets/technozia - final/participant-4.jpg",
+        "assets/technozia - final/participant-5.jpg",
+      ],
+    ),
+    Project(
+      title: "Abisiniya Tours & Travels",
+      description:
+          "Affordable Air Tickets, Holiday Home and Car Rental Services",
+      sourceCodeUrl: "freelance",
+      screenshots: [
+        "assets/abisiniya-final/0.png",
+        "assets/abisiniya-final/1.png",
+        "assets/abisiniya-final/2.png",
+        "assets/abisiniya-final/2-1.png",
+        "assets/abisiniya-final/2-2.png",
+        "assets/abisiniya-final/3.png",
+        "assets/abisiniya-final/3-1.png",
+        "assets/abisiniya-final/4.png",
+        "assets/abisiniya-final/5.png",
+        "assets/abisiniya-final/6.png",
+        "assets/abisiniya-final/7.png",
+        "assets/abisiniya-final/8.png",
+        "assets/abisiniya-final/9.png",
+        "assets/abisiniya-final/10.png",
+        "assets/abisiniya-final/11.png",
       ],
     ),
   ];
@@ -381,13 +399,13 @@ class _DesktopHomeScreenState extends State<DesktopHomeScreen> {
                           repeatForever: true,
                           animatedTexts: [
                             TypewriterAnimatedText(
-                              'Flutter Developer',
-                            ),
-                            TypewriterAnimatedText(
-                              'iOS Developer',
-                            ),
-                            TypewriterAnimatedText(
                               'Full Stack Developer',
+                            ),
+                            TypewriterAnimatedText(
+                              'Backend Developer',
+                            ),
+                            TypewriterAnimatedText(
+                              'Flutter Developer',
                             ),
                           ],
                         ),
@@ -405,8 +423,7 @@ class _DesktopHomeScreenState extends State<DesktopHomeScreen> {
                       ),
                       onPressed: () {
                         html.window.open(
-                            "https://vansh-flutterdev-resume.tiiny.site/",
-                            'new tab');
+                            "https://vansh-resume.tiiny.site/", 'new tab');
                       },
                       label: Text(
                         "Resume",
@@ -779,66 +796,70 @@ class _DesktopHomeScreenState extends State<DesktopHomeScreen> {
                     foregroundColor: Colors.grey,
                   ),
                   onPressed: () {
-                    // Show the modal dialog with screenshots
-                    showDialog(
-                      context: context,
-                      builder: (BuildContext context) {
-                        return AlertDialog(
-                          backgroundColor: Colors.white.withOpacity(0.9),
-                          title: Center(child: Text(project.title)),
-                          content: Container(
-                            width: double.maxFinite,
-                            child: GridView.builder(
-                              shrinkWrap: true,
-                              gridDelegate:
-                                  const SliverGridDelegateWithFixedCrossAxisCount(
-                                crossAxisCount: 3, // Adjust to fit the layout
-                                crossAxisSpacing: 10,
-                                mainAxisSpacing: 10,
-                              ),
-                              itemCount: project.screenshots.length,
-                              itemBuilder: (context, index) {
-                                return GestureDetector(
-                                  onTap: () {
-                                    // Optionally, show the full screen image
-                                    showDialog(
-                                      context: context,
-                                      builder: (BuildContext context) {
-                                        return Dialog(
-                                          backgroundColor: Colors.transparent,
-                                          child: GestureDetector(
-                                            onTap: () => Navigator.pop(context),
-                                            child: Image.asset(
-                                              project.screenshots[index],
-                                              fit: BoxFit.contain,
+                    if (project.isLive == true) {
+                      html.window.open(project.url, 'new tab');
+                    } else {
+                      showDialog(
+                        context: context,
+                        builder: (BuildContext context) {
+                          return AlertDialog(
+                            backgroundColor: Colors.white.withOpacity(0.9),
+                            title: Center(child: Text(project.title)),
+                            content: Container(
+                              width: double.maxFinite,
+                              child: GridView.builder(
+                                shrinkWrap: true,
+                                gridDelegate:
+                                    const SliverGridDelegateWithFixedCrossAxisCount(
+                                  crossAxisCount: 3, // Adjust to fit the layout
+                                  crossAxisSpacing: 10,
+                                  mainAxisSpacing: 10,
+                                ),
+                                itemCount: project.screenshots.length,
+                                itemBuilder: (context, index) {
+                                  return GestureDetector(
+                                    onTap: () {
+                                      // Optionally, show the full screen image
+                                      showDialog(
+                                        context: context,
+                                        builder: (BuildContext context) {
+                                          return Dialog(
+                                            backgroundColor: Colors.transparent,
+                                            child: GestureDetector(
+                                              onTap: () =>
+                                                  Navigator.pop(context),
+                                              child: Image.asset(
+                                                project.screenshots[index],
+                                                fit: BoxFit.contain,
+                                              ),
                                             ),
-                                          ),
-                                        );
-                                      },
-                                    );
-                                  },
-                                  child: Image.asset(
-                                    project.screenshots[index],
-                                    fit: BoxFit.contain,
-                                  ),
-                                );
-                              },
+                                          );
+                                        },
+                                      );
+                                    },
+                                    child: Image.asset(
+                                      project.screenshots[index],
+                                      fit: BoxFit.contain,
+                                    ),
+                                  );
+                                },
+                              ),
                             ),
-                          ),
-                          actions: [
-                            TextButton(
-                              onPressed: () {
-                                Navigator.of(context).pop();
-                              },
-                              child: const Text('Close'),
-                            ),
-                          ],
-                        );
-                      },
-                    );
+                            actions: [
+                              TextButton(
+                                onPressed: () {
+                                  Navigator.of(context).pop();
+                                },
+                                child: const Text('Close'),
+                              ),
+                            ],
+                          );
+                        },
+                      );
+                    }
                   },
-                  label: const Text("Preview"),
-                  icon: const Icon(Icons.image_rounded),
+                  label: Text(project.isLive ? "Live Demo" : "Preview"),
+                  icon: Icon(project.isLive ? Icons.link : Icons.image_rounded),
                   // color: Colors.white,
                 ),
               ],
@@ -965,6 +986,8 @@ class Project {
   bool web;
   String sourceCodeUrl;
   final List<String> screenshots;
+  bool isLive;
+  String url;
 
   Project({
     required this.title,
@@ -974,6 +997,8 @@ class Project {
     this.android = true,
     this.ios = true,
     this.web = false,
+    this.isLive = false,
+    this.url = "",
   });
 }
 

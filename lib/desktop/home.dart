@@ -28,6 +28,11 @@ class _DesktopHomeScreenState extends State<DesktopHomeScreen> {
 
   List<Achievement> achievements = [
     Achievement(
+      title: "Appreciation from Vice Chancellor for developing CU Report Rover",
+      date: "October 2024",
+      screenshot: "assets/achievements/Appreciation-from-vc.jpeg",
+    ),
+    Achievement(
       title:
           "Copyright for EventQuest Application by Copyright Office, Goverment of India",
       date: "August 2024",
@@ -133,29 +138,29 @@ class _DesktopHomeScreenState extends State<DesktopHomeScreen> {
         "assets/technozia - final/participant-5.jpg",
       ],
     ),
-    Project(
-      title: "Abisiniya Tours & Travels",
-      description:
-          "Affordable Air Tickets, Holiday Home and Car Rental Services",
-      sourceCodeUrl: "freelance",
-      screenshots: [
-        "assets/abisiniya-final/0.png",
-        "assets/abisiniya-final/1.png",
-        "assets/abisiniya-final/2.png",
-        "assets/abisiniya-final/2-1.png",
-        "assets/abisiniya-final/2-2.png",
-        "assets/abisiniya-final/3.png",
-        "assets/abisiniya-final/3-1.png",
-        "assets/abisiniya-final/4.png",
-        "assets/abisiniya-final/5.png",
-        "assets/abisiniya-final/6.png",
-        "assets/abisiniya-final/7.png",
-        "assets/abisiniya-final/8.png",
-        "assets/abisiniya-final/9.png",
-        "assets/abisiniya-final/10.png",
-        "assets/abisiniya-final/11.png",
-      ],
-    ),
+    // Project(
+    //   title: "Abisiniya Tours & Travels",
+    //   description:
+    //       "Affordable Air Tickets, Holiday Home and Car Rental Services",
+    //   sourceCodeUrl: "freelance",
+    //   screenshots: [
+    //     "assets/abisiniya-final/0.png",
+    //     "assets/abisiniya-final/1.png",
+    //     "assets/abisiniya-final/2.png",
+    //     "assets/abisiniya-final/2-1.png",
+    //     "assets/abisiniya-final/2-2.png",
+    //     "assets/abisiniya-final/3.png",
+    //     "assets/abisiniya-final/3-1.png",
+    //     "assets/abisiniya-final/4.png",
+    //     "assets/abisiniya-final/5.png",
+    //     "assets/abisiniya-final/6.png",
+    //     "assets/abisiniya-final/7.png",
+    //     "assets/abisiniya-final/8.png",
+    //     "assets/abisiniya-final/9.png",
+    //     "assets/abisiniya-final/10.png",
+    //     "assets/abisiniya-final/11.png",
+    //   ],
+    // ),
   ];
 
   @override

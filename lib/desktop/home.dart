@@ -428,7 +428,7 @@ class _DesktopHomeScreenState extends State<DesktopHomeScreen> {
                       ),
                       onPressed: () {
                         html.window.open(
-                            "https://vansh-resume.tiiny.site/", 'new tab');
+                            "Vansh-SDE-resume.pdf", 'new tab');
                       },
                       label: Text(
                         "Resume",
